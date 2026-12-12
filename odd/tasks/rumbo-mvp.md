@@ -1,0 +1,27 @@
+# Rumbo MVP — personal tasks & goals app for Android
+Objective: local-first Android app (Flutter + SQLite) to track tasks, subtasks and goals with stats and reminders, delivered as an installable .apk.
+Branch: feat/rumbo-mvp · Delivery: local work-unit commits, APK in build/ · Test runner: `flutter test`
+
+## Specs
+- S1 Platform/delivery: "me dejas el .apk que yo me lo descargo, me lo mando por WhatsApp y me descargo el .apk y lo instalo en el celular. Es para Android". Build a release APK installable by sideloading.
+- S2 Tasks with dates: "que me permita a mí cargar una fecha de inicio, una fecha de fin o solo una fecha de fin, no necesariamente puede tener fecha de inicio." Start date optional, end (due) date optional.
+- S3 Priority: "que les pueda poner prioridad".
+- S4 Stats: "Que tenga yo como un panel de estadísticas, que vea cómo voy resolviéndolas".
+- S5 Goals and subtasks: "para esta tarea tienes que hacer estas subtareas o tienes este objetivo, para llegar a este objetivo tienes que ir adelantando esto" / "si tengo un objetivo grande, pues poder ir agregándole subtareas en el tiempo". Example: "tengo el objetivo de desarrollar, no sé, una aplicación nueva, pero para eso necesito crear la base de datos, eh planear el mockup, con los proveedores."
+- S6 Reminders: "Me gustaría que la aplicación me esté recordando ah, tienes pendiente, ya has adelantado esto, tienes esta tarea".
+- S7 Agile capture: "que al agregar una tarea no tenga que entrar a un panel, llenar un formulario, sino que sea muy ágil. Yo le coloqué los datos necesarios y ya, y si tengo que especificar una subtarea, pues poco a poco."
+- S8 Look & feel: "Que sea un diseño muy bonito, que tenga pues modo claro, modo oscuro, animaciones muy bacanas, muy fluidas." Design reference "Code and Chill" was searched and not found (assumption: original "chill" design).
+- S9 Architecture & storage: "la idea es que tenga pues una arquitectura. La base de datos que sea una base de datos SQLite, que sea local" — no cloud, no external providers.
+
+## Tasks
+- T1 [S2,S3,S5,S9] Domain model + SQLite repository + tests — inline — pending
+- T2 [S7] Quick-add parser (dates, priority, goal) + tests — inline — pending
+- T3 [S4] Stats computation + tests — inline — pending
+- T4 [S2,S3,S5,S7,S8] UI: home, quick add, detail with subtasks, theme light/dark, animations — inline — pending
+- T5 [S4] UI: stats dashboard — inline — pending
+- T6 [S6] Local notifications: daily digest + due reminders — inline — pending
+- T7 [S1] Release APK build, icon, name — inline — pending
+
+## Log
+- L1 (2026-12-12) User request verbatim: "Necesito que me colabores creando una aplicación móvil para celular. Puedes buscar un diseño muy bacano en Code and Chill, me parece que podemos buscar ahí unas plantillas muy bacanas. La aplicación tendrá como objetivo normal llevar el registro de mis tareas y objetivos. Es decir, una tarea es, por ejemplo, tengo que adelantar tal cosa, que me permita a mí cargar una fecha de inicio, una fecha de fin o solo una fecha de fin, no necesariamente puede tener fecha de inicio. Que tenga yo como un panel de estadísticas, que vea cómo voy resolviéndolas, que les pueda poner prioridad, que para que el objetivo de Yo normalmente ayudo mucho y dentro de mis ayudas pierdo mucho la noción de lo que tengo pendiente. Me gustaría que la aplicación me esté recordando ah, tienes pendiente, ya has adelantado esto, tienes esta tarea, pero para esta tarea tienes que hacer estas subtareas o tienes este objetivo, para llegar a este objetivo tienes que ir adelantando esto. Entonces, normalmente yo tengo aplicaciones móviles, pero no me gustan, quiero algo más personal, hacerla yo, que quede bonita, estética, que al agregar una tarea no tenga que entrar a un panel, llenar un formulario, sino que sea muy ágil. Yo le coloqué los datos necesarios y ya, y si tengo que especificar una subtarea, pues poco a poco. O que si tengo un objetivo grande, pues poder ir agregándole subtareas en el tiempo. Es decir, tengo el objetivo de desarrollar, no sé, una aplicación nueva, pero para eso necesito crear la base de datos, eh planear el mockup, con los proveedores. Entonces me gustaría que revisemos todo eso para que podamos hacer como la aplicación que me permita pues tener como esa modalidad y que sea muy ágil. La idea es que lo hagas completamente autónomo, descárgate todo lo que tengas que descargarte para desarrollarla y me dejas el .apk que yo me lo descargo, me lo mando por WhatsApp y me descargo el .apk y lo instalo en el celular. Es para Android, entonces va a ser muy sencillo. Que sea un diseño muy bonito, que tenga pues modo claro, modo oscuro, animaciones muy bacanas, muy fluidas. Arquitectura la que tú quieras, puedes hacerlo en Rust, en Java, como lo quieras, pero la idea es que tenga pues una arquitectura. La base de datos que sea una base de datos SQLite, que sea local, por el momento no vamos a pensar ni en despliegues, ni en cosas externas, ni con proveedores de cloud ni nada. Lo quiero local para ir como probando muchas cositas. Entonces quiero que sea como una aplicación así de chill."
+- L2 Decisions: Flutter 3.50 (installed, Android SDK ready) + material_ui; Riverpod 3 for state; sqflite (SQLite local); flutter_local_notifications for reminders; fl_chart for stats. Screaming/clean architecture: lib/features/<feature>/{domain,data,application,presentation}. A goal is a task with kind=goal; subtasks use parent_id.
