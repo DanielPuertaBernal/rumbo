@@ -15,7 +15,7 @@ Branch: feat/rumbo-mvp · Delivery: local work-unit commits, APK in build/ · Te
 
 ## Tasks
 - T1 [S2,S3,S5,S9] Domain model + SQLite repository + tests — inline — done
-- T2 [S7] Quick-add parser (dates, priority, goal) + tests — inline — pending
+- T2 [S7] Quick-add parser (dates, priority, goal) + tests — inline — done
 - T3 [S4] Stats computation + tests — inline — pending
 - T4 [S2,S3,S5,S7,S8] UI: home, quick add, detail with subtasks, theme light/dark, animations — inline — pending
 - T5 [S4] UI: stats dashboard — inline — pending
