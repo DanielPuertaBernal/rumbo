@@ -14,7 +14,7 @@ Branch: feat/rumbo-mvp · Delivery: local work-unit commits, APK in build/ · Te
 - S9 Architecture & storage: "la idea es que tenga pues una arquitectura. La base de datos que sea una base de datos SQLite, que sea local" — no cloud, no external providers.
 
 ## Tasks
-- T1 [S2,S3,S5,S9] Domain model + SQLite repository + tests — inline — pending
+- T1 [S2,S3,S5,S9] Domain model + SQLite repository + tests — inline — done
 - T2 [S7] Quick-add parser (dates, priority, goal) + tests — inline — pending
 - T3 [S4] Stats computation + tests — inline — pending
 - T4 [S2,S3,S5,S7,S8] UI: home, quick add, detail with subtasks, theme light/dark, animations — inline — pending
