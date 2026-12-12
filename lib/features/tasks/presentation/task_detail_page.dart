@@ -148,28 +148,23 @@ class _TaskDetailPageState extends ConsumerState<TaskDetailPage> {
                 onTap: () => openTaskDetail(context, parent.task.id!),
               ),
             ),
-          Hero(
-            tag: 'task-card-${task.id}',
-            child: Material(
-              type: MaterialType.transparency,
-              child: TextField(
-                controller: _title,
-                maxLines: null,
-                textInputAction: TextInputAction.done,
-                style: Theme.of(context).textTheme.headlineMedium,
-                decoration: const InputDecoration(
-                  filled: false,
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(vertical: 10),
-                ),
-                onSubmitted: (v) => _save(task.copyWith(title: v)),
-                onTapOutside: (_) {
-                  FocusScope.of(context).unfocus();
-                  if (_title.text.trim() != task.title && _title.text.trim().isNotEmpty)
-                    _save(task.copyWith(title: _title.text.trim()));
-                },
-              ),
+          TextField(
+            controller: _title,
+            maxLines: null,
+            textInputAction: TextInputAction.done,
+            style: Theme.of(context).textTheme.headlineMedium,
+            decoration: const InputDecoration(
+              filled: false,
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(vertical: 10),
             ),
+            onSubmitted: (v) => _save(task.copyWith(title: v)),
+            onTapOutside: (_) {
+              FocusScope.of(context).unfocus();
+              if (_title.text.trim() != task.title && _title.text.trim().isNotEmpty) {
+                _save(task.copyWith(title: _title.text.trim()));
+              }
+            },
           ),
           const SizedBox(height: 8),
           _Label('Prioridad'),

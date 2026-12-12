@@ -38,14 +38,7 @@ class TaskCard extends ConsumerWidget {
       onDismissed: (_) => deleteWithUndo(context, ref, task),
       child: Pressable(
         onTap: () => openTaskDetail(context, task.id!),
-        child: Hero(
-          tag: 'task-card-${task.id}',
-          flightShuttleBuilder: (_, a, _, _, toCtx) => Material(type: MaterialType.transparency, child: toCtx.widget),
-          child: Material(
-            type: MaterialType.transparency,
-            child: task.isGoal ? _GoalBody(node: node) : _TaskBody(node: node),
-          ),
-        ),
+        child: task.isGoal ? _GoalBody(node: node) : _TaskBody(node: node),
       ),
     );
   }

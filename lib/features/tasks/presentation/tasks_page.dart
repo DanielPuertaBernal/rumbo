@@ -144,7 +144,7 @@ class _FocusCard extends StatelessWidget {
       duration: const Duration(milliseconds: 350),
       transitionBuilder: (child, a) => FadeTransition(
         opacity: a,
-        child: SizeTransition(sizeFactor: a, child: child),
+        child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: child),
       ),
       child: focus == null
           ? const SizedBox(width: double.infinity)

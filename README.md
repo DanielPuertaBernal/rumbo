@@ -44,6 +44,7 @@ Screaming, clean architecture by feature under `lib/features/<feature>/{domain,d
 
 ```bash
 flutter test                 # unit and widget tests
+SCREENS_DIR=/tmp/screens flutter test tool/screens_test.dart --update-goldens  # screenshots
 flutter build apk --release  # build/app/outputs/flutter-apk/app-release.apk
 ```
 
