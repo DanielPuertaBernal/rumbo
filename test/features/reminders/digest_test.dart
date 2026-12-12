@@ -4,8 +4,24 @@ import 'package:rumbo/features/tasks/domain/task.dart';
 
 void main() {
   final now = DateTime(2026, 12, 11, 8);
-  Task t(int id, String title, {int? parent, DateTime? done, DateTime? due, TaskKind kind = TaskKind.task, Priority p = Priority.none}) =>
-      Task(id: id, parentId: parent, title: title, createdAt: DateTime(2026, 12, 1), completedAt: done, dueDate: due, kind: kind, priority: p);
+  Task t(
+    int id,
+    String title, {
+    int? parent,
+    DateTime? done,
+    DateTime? due,
+    TaskKind kind = TaskKind.task,
+    Priority p = Priority.none,
+  }) => Task(
+    id: id,
+    parentId: parent,
+    title: title,
+    createdAt: DateTime(2026, 12, 1),
+    completedAt: done,
+    dueDate: due,
+    kind: kind,
+    priority: p,
+  );
 
   test('nothing pending gives a calm message', () {
     final d = Digest.build([t(1, 'Hecho', done: DateTime(2026, 12, 10))], now: now);

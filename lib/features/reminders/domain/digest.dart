@@ -16,8 +16,7 @@ class Digest {
 
     roots.forEach(walk);
     final leaves = nodes.where((n) => !n.hasChildren).map((n) => n.task).toList();
-    final pending = leaves.where((t) => !t.isDone).toList()
-      ..sort((a, b) => b.priority.index.compareTo(a.priority.index));
+    final pending = leaves.where((t) => !t.isDone).toList()..sort((a, b) => b.priority.index.compareTo(a.priority.index));
     bool isDay(DateTime? d, DateTime day) => d != null && d.year == day.year && d.month == day.month && d.day == day.day;
 
     if (pending.isEmpty) {

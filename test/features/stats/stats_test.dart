@@ -4,8 +4,16 @@ import 'package:rumbo/features/tasks/domain/task.dart';
 
 void main() {
   final now = DateTime(2026, 12, 11, 18);
-  Task t(int id, {int? parent, DateTime? done, DateTime? due, Priority p = Priority.none, TaskKind kind = TaskKind.task}) =>
-      Task(id: id, parentId: parent, title: 'T$id', createdAt: DateTime(2026, 12, 1), completedAt: done, dueDate: due, priority: p, kind: kind);
+  Task t(int id, {int? parent, DateTime? done, DateTime? due, Priority p = Priority.none, TaskKind kind = TaskKind.task}) => Task(
+    id: id,
+    parentId: parent,
+    title: 'T$id',
+    createdAt: DateTime(2026, 12, 1),
+    completedAt: done,
+    dueDate: due,
+    priority: p,
+    kind: kind,
+  );
 
   test('empty list yields zeros', () {
     final s = Stats.compute(const [], now: now);

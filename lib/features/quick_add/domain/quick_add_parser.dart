@@ -2,13 +2,7 @@ import '../../tasks/domain/task.dart';
 
 /// What a single line of quick capture means.
 class QuickAdd {
-  const QuickAdd({
-    required this.title,
-    this.startDate,
-    this.dueDate,
-    this.priority = Priority.none,
-    this.kind = TaskKind.task,
-  });
+  const QuickAdd({required this.title, this.startDate, this.dueDate, this.priority = Priority.none, this.kind = TaskKind.task});
 
   final String title;
   final DateTime? startDate;
